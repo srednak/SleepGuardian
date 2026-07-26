@@ -57,4 +57,5 @@ Release (requires your own signing configuration in `app/build.gradle`):
 adb logcat -s StandbyAction:* StandbyA11y:* GuardianService:*
 ```
 
-Long-press the app name to open a small debug menu (test dialog / test standby).
+Press the version number (bottom right) to open a small debug menu
+(test dialog / test standby).

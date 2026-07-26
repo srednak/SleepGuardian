@@ -66,10 +66,9 @@ class MainActivity : Activity() {
         loadSettingsIntoUi()
         startGuardianService()
 
-        findViewById<TextView>(R.id.titleText).setOnLongClickListener {
-            showDebugMenu()
-            true
-        }
+        val versionText = findViewById<TextView>(R.id.versionText)
+        versionText.text = getString(R.string.version_label, appVersionName())
+        versionText.setOnClickListener { showDebugMenu() }
 
         dayButtons.forEachIndexed { index, button ->
             button.setOnClickListener {
@@ -240,6 +239,15 @@ class MainActivity : Activity() {
             }
             .setNegativeButton(R.string.dialog_cancel, null)
             .show()
+    }
+
+    private fun appVersionName(): String {
+        return try {
+            @Suppress("DEPRECATION")
+            packageManager.getPackageInfo(packageName, 0).versionName ?: "?"
+        } catch (_: Exception) {
+            "?"
+        }
     }
 
     private fun runTestDialog() {
